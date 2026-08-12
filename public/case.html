@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Details — RailTrack AI</title>
+  <meta name="description" content="View detailed information about a railway defect case including AI analysis, severity, and location.">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛤️</text></svg>">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <a href="/" class="header-brand">
+      <div class="header-logo">RT</div>
+      <div>
+        <div class="header-title">RAILTRACK AI</div>
+        <div class="header-subtitle">Infrastructure Monitoring</div>
+      </div>
+    </a>
+    <nav class="header-nav">
+      <a href="/report.html">Report</a>
+      <a href="/dashboard.html" class="active">Dashboard</a>
+    </nav>
+  </header>
+
+  <!-- Case Detail -->
+  <main class="page" style="max-width: 960px;">
+
+    <!-- Back Link -->
+    <div style="margin-bottom: 20px;">
+      <a href="/dashboard.html" class="btn btn-sm btn-secondary">← Back to Dashboard</a>
+    </div>
+
+    <!-- Case Header -->
+    <div class="case-header">
+      <div>
+        <div class="case-id-display" id="case-id">—</div>
+        <div style="color: var(--text-secondary); font-size: 13px; margin-top: 4px;" id="case-time">—</div>
+      </div>
+      <div id="case-status-badge"></div>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="case-grid">
+
+      <!-- Left: Image + Map -->
+      <div>
+        <!-- Image -->
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="card-header">
+            <div class="card-title"><span class="icon">📷</span> Original Image</div>
+          </div>
+          <div class="case-image">
+            <img id="case-image" src="" alt="Defect image" />
+          </div>
+        </div>
+
+        <!-- Map -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="icon">📍</span> Location</div>
+          </div>
+          <div class="location-display" id="case-location" style="margin-bottom: 16px;">
+            <div class="location-item">
+              <div class="label">Latitude</div>
+              <div class="value" id="case-lat">—</div>
+            </div>
+            <div class="location-item">
+              <div class="label">Longitude</div>
+              <div class="value" id="case-lng">—</div>
+            </div>
+            <div class="location-item">
+              <div class="label">Accuracy</div>
+              <div class="value" id="case-acc">—</div>
+            </div>
+          </div>
+          <div id="case-map" class="map-container"></div>
+        </div>
+      </div>
+
+      <!-- Right: AI Result + Details + Status -->
+      <div>
+        <!-- AI Result -->
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="card-header">
+            <div class="card-title"><span class="icon">🤖</span> AI Analysis Result</div>
+          </div>
+
+          <div class="result-header" style="margin-bottom: 16px; padding-bottom: 16px;">
+            <div class="result-icon" id="case-result-icon">⚠️</div>
+            <div>
+              <div class="result-defect" id="case-defect">—</div>
+              <div class="result-subtitle">DEFECT DETECTED</div>
+            </div>
+          </div>
+
+          <div class="result-grid" style="margin-bottom: 16px;">
+            <div class="result-metric">
+              <div class="metric-label">Confidence</div>
+              <div class="metric-value confidence" id="case-confidence">—</div>
+            </div>
+            <div class="result-metric">
+              <div class="metric-label">Severity</div>
+              <div id="case-severity-badge"></div>
+            </div>
+            <div class="result-metric">
+              <div class="metric-label">Risk Score</div>
+              <div class="metric-value" id="case-risk">—</div>
+            </div>
+          </div>
+
+          <div class="result-action">
+            <div class="action-icon">🔧</div>
+            <div>
+              <div class="action-label">Recommended Action</div>
+              <div class="action-text" id="case-action">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Details -->
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="card-header">
+            <div class="card-title"><span class="icon">📊</span> Case Details</div>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">📝 Description</span>
+            <span class="detail-value" id="case-description">—</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">🕐 Report Time</span>
+            <span class="detail-value" id="case-created">—</span>
+          </div>
+        </div>
+
+        <!-- Status Workflow -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="icon">🔄</span> Update Status</div>
+          </div>
+          <div class="status-workflow" id="status-workflow">
+            <button class="status-btn reported" data-status="REPORTED" id="status-reported">REPORTED</button>
+            <span style="display: flex; align-items: center; color: var(--text-muted);">→</span>
+            <button class="status-btn in-progress" data-status="IN PROGRESS" id="status-in-progress">IN PROGRESS</button>
+            <span style="display: flex; align-items: center; color: var(--text-muted);">→</span>
+            <button class="status-btn resolved" data-status="RESOLVED" id="status-resolved">RESOLVED</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/case.js"></script>
+</body>
+</html>

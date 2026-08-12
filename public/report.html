@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report a Defect — RailTrack AI</title>
+  <meta name="description" content="Upload a photo of a railway infrastructure defect and let AI analyze it for severity and risk assessment.">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛤️</text></svg>">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <a href="/" class="header-brand">
+      <div class="header-logo">RT</div>
+      <div>
+        <div class="header-title">RAILTRACK AI</div>
+        <div class="header-subtitle">Infrastructure Monitoring</div>
+      </div>
+    </a>
+    <nav class="header-nav">
+      <a href="/report.html" class="active">Report</a>
+      <a href="/dashboard.html">Dashboard</a>
+    </nav>
+  </header>
+
+  <!-- Report Form -->
+  <main class="page page-narrow">
+    <div class="page-header">
+      <h1>Report a Defect</h1>
+      <p>Upload an image of the railway defect for AI analysis</p>
+    </div>
+
+    <!-- Step 1: Image Upload -->
+    <div class="card" style="margin-bottom: 20px;" id="upload-card">
+      <div class="card-header">
+        <div class="card-title"><span class="icon">📷</span> Upload / Capture Image</div>
+      </div>
+
+      <div class="upload-area" id="upload-area">
+        <input type="file" id="image-input" accept=".jpg,.jpeg,.png" />
+        <div class="upload-icon">📷</div>
+        <div class="upload-text">Click to upload or drag & drop</div>
+        <div class="upload-hint">JPG, JPEG, PNG — Max 10 MB</div>
+      </div>
+
+      <div class="image-preview" id="image-preview">
+        <img id="preview-img" src="" alt="Defect preview" />
+        <button class="remove-btn" id="remove-image" title="Remove image">✕</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Location -->
+    <div class="card" style="margin-bottom: 20px;" id="location-card">
+      <div class="card-header">
+        <div class="card-title"><span class="icon">📍</span> Location</div>
+        <button class="btn btn-sm btn-secondary" id="get-location-btn">
+          <span class="icon">📍</span> Get Current Location
+        </button>
+      </div>
+
+      <div class="location-card">
+        <div class="location-display" id="location-display" style="display: none;">
+          <div class="location-item">
+            <div class="label">Latitude</div>
+            <div class="value" id="lat-value">—</div>
+          </div>
+          <div class="location-item">
+            <div class="label">Longitude</div>
+            <div class="value" id="lng-value">—</div>
+          </div>
+          <div class="location-item">
+            <div class="label">Accuracy</div>
+            <div class="value" id="acc-value">—</div>
+          </div>
+        </div>
+
+        <div id="report-map" class="map-container" style="display: none;"></div>
+
+        <div class="location-manual" id="manual-location" style="display: none;">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label">Latitude</label>
+            <input type="number" step="any" class="form-input" id="manual-lat" placeholder="e.g. 19.2183" />
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label">Longitude</label>
+            <input type="number" step="any" class="form-input" id="manual-lng" placeholder="e.g. 72.9781" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: Description -->
+    <div class="card" style="margin-bottom: 20px;">
+      <div class="card-header">
+        <div class="card-title"><span class="icon">📝</span> Description (Optional)</div>
+      </div>
+      <textarea class="form-textarea" id="description" placeholder="Describe the defect or provide additional details..."></textarea>
+    </div>
+
+    <!-- Analyze Button -->
+    <button class="btn btn-primary" id="analyze-btn" disabled style="width: 100%; margin-bottom: 20px;">
+      <span class="icon">🤖</span> ANALYZE DEFECT
+    </button>
+
+    <!-- Loading -->
+    <div class="card loading-overlay" id="loading" style="margin-bottom: 20px;">
+      <div class="spinner"></div>
+      <div class="loading-text">AI is analyzing the defect image...</div>
+    </div>
+
+    <!-- Analysis Result -->
+    <div class="card analysis-result" id="analysis-result" style="margin-bottom: 20px;">
+      <div class="result-header">
+        <div class="result-icon" id="result-icon">⚠️</div>
+        <div>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span class="result-defect" id="result-defect">—</span>
+            <span class="demo-badge" id="demo-badge" style="display: none;">⚡ DEMO MODE</span>
+          </div>
+          <div class="result-subtitle">DEFECT DETECTED</div>
+        </div>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-metric">
+          <div class="metric-label">Confidence</div>
+          <div class="metric-value confidence" id="result-confidence">—</div>
+        </div>
+        <div class="result-metric">
+          <div class="metric-label">Severity</div>
+          <div id="result-severity-badge"></div>
+        </div>
+        <div class="result-metric">
+          <div class="metric-label">Risk Score</div>
+          <div class="metric-value" id="result-risk">—</div>
+        </div>
+      </div>
+
+      <div class="result-action">
+        <div class="action-icon">🔧</div>
+        <div>
+          <div class="action-label">Recommended Action</div>
+          <div class="action-text" id="result-action">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <button class="btn btn-success" id="submit-btn" style="width: 100%; margin-bottom: 20px; display: none;">
+      <span class="icon">✅</span> SUBMIT REPORT
+    </button>
+
+    <!-- Success Message -->
+    <div class="card success-card" id="success-card">
+      <div class="success-icon">✅</div>
+      <div class="success-title">Report Submitted Successfully</div>
+      <div class="success-case-id" id="success-case-id">—</div>
+      <div class="success-message">Your defect report has been filed and is now visible on the Authority Dashboard.</div>
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <a href="/report.html" class="btn btn-secondary">Report Another</a>
+        <a href="/dashboard.html" class="btn btn-primary">View Dashboard</a>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/report.js"></script>
+</body>
+</html>

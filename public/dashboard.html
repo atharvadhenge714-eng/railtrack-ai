@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authority Dashboard — RailTrack AI</title>
+  <meta name="description" content="Command center for railway infrastructure monitoring. View reports, track severity, and manage maintenance cases.">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛤️</text></svg>">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <a href="/" class="header-brand">
+      <div class="header-logo">RT</div>
+      <div>
+        <div class="header-title">RAILTRACK AI</div>
+        <div class="header-subtitle">Infrastructure Monitoring</div>
+      </div>
+    </a>
+    <nav class="header-nav">
+      <a href="/report.html">Report</a>
+      <a href="/dashboard.html" class="active">Dashboard</a>
+    </nav>
+  </header>
+
+  <!-- Dashboard -->
+  <main class="page">
+    <div class="page-header">
+      <h1>Authority Dashboard</h1>
+      <p>Railway infrastructure monitoring command center</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid" id="stats-grid">
+      <div class="stat-card total">
+        <div class="stat-icon">📋</div>
+        <div class="stat-label">Total Reports</div>
+        <div class="stat-value" id="stat-total">0</div>
+      </div>
+      <div class="stat-card open">
+        <div class="stat-icon">📂</div>
+        <div class="stat-label">Open Cases</div>
+        <div class="stat-value" id="stat-open">0</div>
+      </div>
+      <div class="stat-card high-risk">
+        <div class="stat-icon">⚠️</div>
+        <div class="stat-label">High Risk</div>
+        <div class="stat-value" id="stat-high-risk">0</div>
+      </div>
+      <div class="stat-card resolved">
+        <div class="stat-icon">✅</div>
+        <div class="stat-label">Resolved</div>
+        <div class="stat-value" id="stat-resolved">0</div>
+      </div>
+    </div>
+
+    <!-- Map + Table -->
+    <div class="dashboard-grid">
+
+      <!-- Map -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="icon">🗺️</span> Incident Map</div>
+        </div>
+        <div id="dashboard-map" class="map-container map-container-lg"></div>
+      </div>
+
+      <!-- Case List -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="icon">📋</span> Case List</div>
+        </div>
+        <div class="table-container" id="case-table-container">
+          <table class="data-table" id="case-table">
+            <thead>
+              <tr>
+                <th>Case ID</th>
+                <th>Defect</th>
+                <th>Severity</th>
+                <th>Location</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="case-table-body">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="empty-state" style="display: none;">
+          <div class="empty-icon">📋</div>
+          <div class="empty-title">No reports yet</div>
+          <div class="empty-desc">Defect reports will appear here once submitted.</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
